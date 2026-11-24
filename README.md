@@ -71,3 +71,6 @@ docker exec collector cat /data/events.jsonl
 Submit the GitHub repository URL plus the terminal evidence in Canvas. The
 project includes no real secrets or login data; Terraform state, plans, provider
 downloads, local tools, and credentials are excluded through `.gitignore`.
+
+Local collector tests (with Flask installed) are available via
+`python3 -m unittest discover -s tests -v`; they also test alert expiration.

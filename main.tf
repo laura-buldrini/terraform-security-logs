@@ -12,7 +12,7 @@ resource "docker_image" "collector" {
     context = abspath("${path.module}/collector")
   }
   triggers = {
-    source = sha256(join("", [for file in sort(fileset("${path.module}/collector", "**")) : filesha256("${path.module}/collector/${file}")]))
+    source = sha256(join("", [for file in [".dockerignore", "Dockerfile", "app.py", "requirements.txt"] : filesha256("${path.module}/collector/${file}")]))
   }
 }
 
@@ -22,7 +22,7 @@ resource "docker_image" "agent" {
     context = abspath("${path.module}/agent")
   }
   triggers = {
-    source = sha256(join("", [for file in sort(fileset("${path.module}/agent", "**")) : filesha256("${path.module}/agent/${file}")]))
+    source = sha256(join("", [for file in [".dockerignore", "Dockerfile", "agent.py", "probe.py"] : filesha256("${path.module}/agent/${file}")]))
   }
 }
 

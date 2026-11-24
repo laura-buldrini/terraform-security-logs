@@ -1,0 +1,19 @@
+Repository: https://github.com/laura-buldrini/terraform-security-logs
+Verification: November 24, 2026
+Actual terminal excerpts from evidence/lifecycle.txt:
+
+Apply complete! Resources: 6 added, 0 changed, 0 destroyed.
+PASS: exactly agent and collector are attached to the custom network.
+{"url": "http://collector:5000/events", "http_status": 201, "event_id": "bc73a1eeea31-0", "username": "synthetic-bc73a1eeea31", "source_ip": "192.0.2.10", "outcome": "failure", "timestamp": "2026-11-24T14:51:38.637371+00:00"}
+{"url": "http://collector:5000/events", "http_status": 201, "event_id": "bc73a1eeea31-1", "username": "synthetic-bc73a1eeea31", "source_ip": "192.0.2.10", "outcome": "failure", "timestamp": "2026-11-24T14:51:38.640512+00:00"}
+{"url": "http://collector:5000/events", "http_status": 201, "event_id": "bc73a1eeea31-2", "username": "synthetic-bc73a1eeea31", "source_ip": "192.0.2.10", "outcome": "failure", "timestamp": "2026-11-24T14:51:38.642138+00:00"}
+{"url": "http://collector:5000/events", "http_status": 201, "event_id": "bc73a1eeea31-3", "username": "synthetic-bc73a1eeea31", "source_ip": "192.0.2.10", "outcome": "success", "timestamp": "2026-11-24T14:51:38.643712+00:00"}
+{"url": "http://collector:5000/events", "http_status": 201, "event_id": "bc73a1eeea31-4", "username": "synthetic-bc73a1eeea31-other", "source_ip": "192.0.2.10", "outcome": "failure", "timestamp": "2026-11-24T14:51:38.645404+00:00"}
+{"url": "http://collector:5000/events", "http_status": 201, "event_id": "bc73a1eeea31-5", "username": "synthetic-bc73a1eeea31-other", "source_ip": "192.0.2.10", "outcome": "success", "timestamp": "2026-11-24T14:51:38.647124+00:00"}
+PASS: three failed logins trigger an alert; successes and separate users do not.
+{"alerts": [{"failures": 3, "rule": "possible_brute_force", "source_ip": "192.0.2.10", "username": "synthetic-7d9255a4e549"}, {"failures": 3, "rule": "possible_brute_force", "source_ip": "192.0.2.10", "username": "synthetic-bc73a1eeea31"}], "threshold": 3, "window_seconds": 60}
+PASS: malformed event rejected with HTTP 400.
+PASS: six synthetic events (two successes, four failures) stored in events.jsonl.
+PASS: named volume retained all events across collector restart.
+No changes. Your infrastructure matches the configuration.
+Destroy complete! Resources: 6 destroyed.
